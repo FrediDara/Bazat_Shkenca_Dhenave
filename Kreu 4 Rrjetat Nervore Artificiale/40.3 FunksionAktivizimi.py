@@ -1,8 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Funksionet e aktivizimi
-"""
-
 import tensorflow as tf
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,9 +15,3 @@ y2 = tf.keras.activations.sigmoid(x2).numpy()
   
 plt.plot(x2, y2)
 plt.show()
-
-# Funksioni 
-
-
-
-# Funksioni 

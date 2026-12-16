@@ -54,12 +54,12 @@ def get_models():
 
 def evaluate_model(model, X, y): 
     cv = RepeatedStratifiedKFold(n_splits=10, n_repeats=3, random_state=1)
-    # Përdorim n_jobs=1 nëse kodi ngesh apo jep vonesa gjatë paralelizimit
+    # Përdorim n_jobs=1 nëse kodi ndesh apo jep vonesa gjatë paralelizimit
     scores = cross_val_score(model, X, y, scoring='accuracy', cv=cv, n_jobs=-1, error_score='raise')
     return scores
 
 
-# Lexoni skedarin CSV 
+# Leximi i skedarit CSV 
 def get_dataset():
     # Ndryshuam emrin e skedarit sipas emrit që keni vendosur në kodin tuaj
     df = pd.read_csv('heart_cleveland_hungary.csv')

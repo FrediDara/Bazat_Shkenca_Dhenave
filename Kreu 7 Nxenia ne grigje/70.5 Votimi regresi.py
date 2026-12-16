@@ -25,7 +25,7 @@ def get_voting():
     models.append(('DT7', DecisionTreeRegressor(max_depth=7, random_state=42)))
     models.append(('PaKufi', DecisionTreeRegressor(max_depth=None, random_state=42)))
     
-    # Krijojmë ansamblin e regresit (bën mesataren e parashikimeve të modeleve më lart)
+    # Krijojmë grigjen e regresit (bën mesataren e parashikimeve të modeleve më lart)
     ansambli = VotingRegressor(estimators=models)
     return ansambli
 
@@ -40,7 +40,7 @@ def get_models():
     models['Votimi'] = get_voting()
     return models
 
-# 4. Vlerësimi i modelit me Cross-Validation
+# 4. Vlerësimi i modelit me vleresimin terthor = Cross-Validation
 # Për regres përdorim RepeatedKFold (jo Stratified) dhe si metrikë 'neg_mean_absolute_error' (MAE)
 def evaluate_model(model, X, y):
     cv = RepeatedKFold(n_splits=10, n_repeats=3, random_state=1)
@@ -59,23 +59,23 @@ for name, model in models.items():
     names.append(name)
     print('>%s %.3f (%.3f)' % (name, np.mean(scores), np.std(scores)))
 
-# Ndërtimi i grafikut Boxplot për të parë gabimin e secilit model
+# Ndërtimi i grafikut kuti dhe mustaqe (Boxplot) për të parë gabimin e secilit model
 pyplot.boxplot(results, tick_labels=names, showmeans=True)
 pyplot.title("Krahasimi i Gabimit (MAE) të modeleve")
 pyplot.ylabel("Gabimi absolut")
 pyplot.show()
 
-# 5. Stërvitja e Ansamblit dhe Parashikimi i një rasi të ri
-ansambel_regres = models['Votimi']
-ansambel_regres.fit(X_train, y_train)
+# 5. Stërvitja e grigjes dhe parashikimi i një rasi të ri
+grigja_regres = models['Votimi']
+grigja_regres.fit(X_train, y_train)
 
 # Marrim rreshtin e parë nga dataseti i testimit për të bërë një parashikim provë
 nje_pacient = X_test.iloc[[0]]
-vleara_reale = y_test.iloc[0]
+vlera_reale = y_test.iloc[0]
 
-parashikimi = ansambel_regres.predict(nje_pacient)
+parashikimi = grigja_regres.predict(nje_pacient)
 
 print("-" * 50)
-print(f"Vlera REALE e progresit të diabetit: {vleara_reale}")
-print(f"Vlera e PARASHIKUAR nga Ansambli: {parashikimi[0]:.2f}")
+print(f"Vlera REALE e progresit të diabetit: {vlera_reale}")
+print(f"Vlera e PARASHIKUAR nga grigja: {parashikimi[0]:.2f}")
 print("-" * 50)

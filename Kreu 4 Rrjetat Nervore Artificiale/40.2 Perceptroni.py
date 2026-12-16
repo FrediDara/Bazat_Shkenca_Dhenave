@@ -75,27 +75,27 @@ plt.plot(X_range,y)
 
 
 
-# 1. Use 'gray' colormap for clear dark/light printing contrast
-# 2. Added edgecolors and linewidths so white/light dots don't vanish into the background
+# 1. Përdorni paletën e ngjyrave 'gray' për të siguruar kontrast të qartë midis toneve të errëta dhe të çelëta gjatë printimit
+# 2. Janë shtuar ngjyrat e kontureve dhe trashësitë e vijave, në mënyrë që pikat e bardha/të çelëta të mos humbasin në sfond
 ax = df.plot.scatter(
     x=columns[0], 
     y=columns[1], 
     c=columns[2], 
-    colormap='gray',       # Perfect for black and white printing
-    edgecolors='black',    # Puts a sharp outline around every dot
+    colormap='gray',       # Ideale për printim bardhezi
+    edgecolors='black',    # Vendos një kontur të mprehtë rreth çdo pike
     linewidths=1,
-    sharex=False,fontsize=13           # Prevents a common pandas plotting bug with x-axis labels
+    sharex=False,fontsize=13 # Parandalon një gabim të zakonshëm në vizualizimet e Pandas që lidhet me etiketat e boshtit x
 )
 
 w = perceptron.peshat
 b = perceptron.animi
 y = -(w[0] / w[1]) * X_range - b / w[1] 
 
-# 3. Style the decision boundary line to be stark black and clearly visible
+# 3. Formëson kufitarin e  vendimit që të jetë e zezë e theksuar dhe qartësisht e dukshme.
 ax.plot(X_range, y, color='black', linestyle='--', linewidth=2, label='Kufiri i vendimit')
 plt.title("Ndarja me anë të perceptronit",fontsize=16)
 ax.set_xlabel("Gjatesia e petalit (cm)",fontsize=13 )
 ax.set_ylabel("Gjeresia e petalit (cm)",fontsize=13 )
-ax.tick_params(axis='both', labelsize=11) # Changes size of numbers on axes
+ax.tick_params(axis='both', labelsize=11) # Ndryshon madhësinë e numrave në boshte
 plt.legend(fontsize=13 )
 plt.show()

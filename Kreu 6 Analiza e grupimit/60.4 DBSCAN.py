@@ -65,7 +65,7 @@ sns.scatterplot(
     y='Spending Score (1-100)',
     hue='labels',
     style='labels',
-    markers = {-1: 'X',   # Noise
+    markers = {-1: 'X',   # Zhurma
      0: 'o',     1: '^',     2: 's',     3: 'D',     4: 'P',     5: '*'},
     palette='muted'
 ).set_title('Grupet e gjetura nga DBSCAN')

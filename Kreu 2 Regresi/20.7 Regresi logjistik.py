@@ -5,7 +5,7 @@ from sklearn.metrics import mean_squared_error
 
 
 
-X = np.random.rand(100, 10) # 100 samples, 10 features
+X = np.random.rand(100, 10) # 100 raste, 10 atribute (ndryshore)
 y = 2 * X[:, 0] + 3 * X[:, 1] - 1 + np.random.randn(100) * 0.5
 X_train, X_test, y_train, y_test = train_test_split( 
 X, y, test_size=0.3, random_state=42)

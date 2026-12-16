@@ -30,18 +30,18 @@ ax.set_title('PCA me 2 komponente', fontsize = 20)
 lulet = ['Setosa', 'Versicolor', 'Virginica']
 targets = [0,1,2]
 colors = ['r', 'g', 'b']
-# Define markers for each unique class in y
+# Përcaktimi i markerit për secilën klasë unike në y
 markers = ['^', 'o', 's','+'] 
 
 for target, marker in zip(targets,markers):
     indicesToKeep = finalDf['target'] == target
     ax.scatter(finalDf.loc[indicesToKeep, 'Komponentja 1']
             , finalDf.loc[indicesToKeep, 'Komponentja 2']
-            ,         facecolors='none',     # <--- Makes the inside of the marker completely transparent
-        edgecolors='black',      # Sets the color of the outline contour
-        marker=marker,         # Uses the distinct shapes
-        linewidths=1.5,        # Makes the contour outline slightly thicker/bolder
-        s=60                   # Slightly larger size so empty shapes are easy to see
+            ,         facecolors='none',     # <--- E bën pjesën e brendshme të markerit plotësisht transparente
+        edgecolors='black',      # Vendos ngjyrën e konturit të jashtëm
+        marker=marker,         # Përdor format e ndryshme
+        linewidths=1.5,        # Bën vijëzimin e konturit pak më të trashë/të theksuar
+        s=60                   # Madhësi pak më e madhe, në mënyrë që format e zbrazëta të shihen më lehtë
     )
 ax.legend(lulet)
 ax.grid()

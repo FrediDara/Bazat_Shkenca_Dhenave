@@ -35,42 +35,41 @@ plt.show()
 
 
 
-
 import numpy as np
-klusterat_unike = np.unique(initial_medoids.labels_)
+klusterat_unike = np.unique(kmeans.labels_)
 
-# 1. Define distinct marker shapes for each data cluster
-# 'o' = circle, 's' = square, '^' = triangle, 'D' = diamond
+# 1. Percaktimi i  markeravee per cdo grup te dhenash
+# 'o' = rrethi, 's' = katrori, '^' = trekendeshi, 'D' = diamond
 markers = ['o', 's', '^'] 
 
-# Loop through each cluster to assign both a unique marker shape and color
+# Ciklimi ne cdo grup per tu dhene si markerat ashtu dhe ngjyren
 for i, k in enumerate(klusterat_unike):
     indekset = (kmeans.labels_ == k)
     
-    # Selecting colors manually or grabbing them from a print-friendly map like 'cividis'
+    # Zgjedhja e ngjyrave manualisht ose marrja e tyre nga një hartë e përshtatshme për printim, siç është 'cividis'
     ngjyra = plt.cm.cividis(i / len(klusterat_unike)) 
     
     plt.scatter(
         X_scaled[indekset, 0], 
         X_scaled[indekset, 1], 
         color='white',# ngjyra,
-        # edgecolors='black',     # Sharp border line for print clarity
+        # edgecolors='black',     # Vijë kufiri e theksuar për qartësi në printim
         # linewidths=0.7,
         label=f'Klusteri {k}',
-        facecolors='none',     # <--- Makes the inside of the marker completely transparent
-        edgecolors='black',      # Sets the color of the outline contour
-        marker=markers[i],         # Uses the distinct shapes
-        linewidths=1.1,        # Makes the contour outline slightly thicker/bolder
-        s=50                   # Slightly larger size so empty shapes are easy to see
-    )
+        facecolors='none',     # <--- E bën pjesën e brendshme të markerit plotësisht transparente
+        edgecolors='black',      # Vendos ngjyrën e konturit të jashtëm
+        marker=markers[i],         # Përdor format e dallueshme
+        linewidths=1.1,        # E bën vijëzimin e konturit pak më të trashë/të theksuar
+        s=50                   # Madhësi pak më e madhe, në mënyrë që format e zbrazëta të shihen me lehte
+)
 
-# 2. Keep the cluster centers massive and highly distinct (e.g., an 'X' or an empty star '*')
+# 2. Mbajini qendrat e grupimeve të jenë të mëdha dhe shumë të dallueshme (p.sh., një 'X' ose një yll i zbrazët '*')
 plt.scatter(
     qendrat[:, 0], 
     qendrat[:, 1], 
     s=250, 
     c='red', 
-    marker='X',                 # Massive bold 'X' for centroids
+    marker='X',                 # 'X' i madh dhe i trashë për qendrat
     edgecolors='black', 
     linewidths=1.5,
     label='Qendrat'
@@ -80,6 +79,6 @@ plt.xlabel("Te ardhurat (te shkallezuara)", fontsize=13)
 plt.ylabel("Vlera e huase (e shkallezuar)", fontsize=13)
 plt.title("Grupimi K-Means i Aplikanteve te kredise", fontsize=14, pad=12)
 
-# Display the legend cleanly so the marker styles match perfectly
+# Shfaq legjendën qartë në mënyrë që stilet e shënuesve të përputhen në mënyrë të përsosur
 plt.legend(fontsize=11, frameon=True, facecolor='white')
 plt.show()

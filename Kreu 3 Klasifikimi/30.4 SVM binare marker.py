@@ -70,25 +70,24 @@ def plot_contours(ax, clf, xx, yy, **params):
 pred = model.predict(X_test)
 print("Saktesia duke perdorur berthamen lineare:", accuracy_score(pred, y_test))
 
-# Apply a clean, light background style
+# Aplikimi i një stil sfondi të pastër dhe të lehtë
 plt.style.use('seaborn-v0_8-whitegrid')
 
-
-# Define markers for each unique class in y
-markers = ['^', 'o', 's','+']  # Circle for class 0, Square for class 1, Triangle for class 2
+# Përcaktimi i markerit për secilën klasë unike në y
+markers = ['^', 'o', 's','+']  # Rreth per klasen 0, Katror per klasen 1, Trekendesh per klasen 2
 unique_classes = np.unique(y)
 colors = plt.cm.coolwarm(np.linspace(0, 1, len(unique_classes)))
 
-# Create figure and force a solid light background color
+# Krijimi i një figure dhe caktimi i një ngjyrë të fortë e të njëtrajtshme për sfondin
 fig, ax = plt.subplots(facecolor='#f7f9fa')  
-ax.set_facecolor('#f7f9fa') # #ffffff Pure white inside the plot grid
+ax.set_facecolor('#f7f9fa') # #ffffff E bardhë e pastër brenda rrjetës së grafikut
    
 title=('Siperfaqja e vendimit e SVC lineare')
 X0, X1 = X['petal length (cm)'], X['petal width (cm)']
 xx, yy = make_meshgrid(X0, X1)     # Rrjeta e grafikut
 
 
-# Loop through each class to plot with its own marker
+# Përshko çdo klasë për ta paraqitur me markerin e saj përkatës
 for i, klasa in enumerate(unique_classes):
     idx = (y == klasa)
     ax.scatter(X0[idx], X1[idx], 
@@ -96,7 +95,7 @@ for i, klasa in enumerate(unique_classes):
         marker=markers[i], 
         s=30, 
         edgecolors='k', 
-        label=f'Klasa {klasa}'  # Label for the legend
+        label=f'Klasa {klasa}'  # Etiketa per  legjenden
     )
 plot_contours(ax, model, xx, yy, cmap=plt.cm.coolwarm, alpha=0.3)
 ax.legend()
@@ -109,20 +108,3 @@ ax.set_yticks(())
 ax.set_title(title,fontsize=19)
 ax.legend()
 plt.show()
-
-'''
-fig, ax = plt.subplots()    
-title = ('Siperfaqja e vendimit te SVC lineare')
-X0, X1 = X['petal length (cm)'], X['petal width (cm)']
-xx, yy = make_meshgrid(X0, X1)     # Rrjeta e grafikut
-
-plot_contours(ax, model, xx, yy, cmap=plt.cm.coolwarm, alpha=0.8)
-ax.scatter(X0, X1, c=y, cmap=plt.cm.coolwarm, s=20, edgecolors='k')
-ax.set_ylabel('Etiketa y')
-ax.set_xlabel('Etiketa x')
-ax.set_xticks(())
-ax.set_yticks(())
-ax.set_title(title)
-ax.legend()
-plt.show()
-'''

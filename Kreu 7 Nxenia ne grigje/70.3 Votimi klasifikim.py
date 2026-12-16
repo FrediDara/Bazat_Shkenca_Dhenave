@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
 
-# Për modelet dhe ansamblin
+# Për modelet dhe grigjen
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import VotingClassifier
 
@@ -14,8 +14,7 @@ from numpy import mean, std
 from matplotlib import pyplot
 
 
-# Marrja e votimit te ansamblit te modeleve
-
+# Marrja e votimit te grigjes se modeleve
 def get_voting():
 	models = list()              # percaktimi i modeleve baze
 	models.append(('knn1', KNeighborsClassifier(n_neighbors=1)))
@@ -43,7 +42,7 @@ def evaluate_model(model, X, y):
 	scores = cross_val_score(model, X, y, scoring='accuracy', cv=cv, n_jobs=-1, error_score='raise')
 	return scores
 
-# Lexoni skedarin CSV 
+# Leximi i skedarit CSV 
 def get_dataset():
     df = pd.read_csv('heart_cleveland_hungary.csv')
     X = df.drop(columns=['target']) 
@@ -61,8 +60,8 @@ for name, model in models.items():     # vleresimi i modeleve dhe
 	results.append(scores)
 	names.append(name)
 	print('>%s %.3f (%.3f)' % (name, mean(scores), std(scores)))
-pyplot.boxplot(results, tick_labels=names, showmeans=True)   # labels
-pyplot.show()        # Grafiku i performances se model 
+pyplot.boxplot(results, tick_labels=names, showmeans=True)   # etiketat
+pyplot.show()        # Grafiku i sjelljes se modelit 
 
 ansambel = models.get("hard_voting")
 ansambel.fit(X_train, y_train)

@@ -47,26 +47,13 @@ for n in total_labels:
     if n != -1:
         n_labels += 1
 print("Numri i grupeve:", n_labels)
-
+plt.figure(figsize=(8,6))
 sns.scatterplot(data=scaled_data, x='Annual Income (k$)', hue='labels',
           y='Spending Score (1-100)', 
            palette='muted').set_title('Grupet e gjetura nga DBSCAN')
-
+plt.legend(title='Etiketa')
 
 from sklearn.metrics import silhouette_score
 
 s_score = silhouette_score(scaled_data, labels)
 print(f"Silueta: {s_score:.3f}")
-
-
-sns.scatterplot(
-    data=scaled_data,
-    x='Annual Income (k$)',
-    y='Spending Score (1-100)',
-    hue='labels',
-    style='labels',
-    markers = {-1: 'X',   # Zhurma
-     0: 'o',     1: '^',     2: 's',     3: 'D',     4: 'P',     5: '*'},
-    palette='muted'
-).set_title('Grupet e gjetura nga DBSCAN')
-plt.legend(title='Etiketa')

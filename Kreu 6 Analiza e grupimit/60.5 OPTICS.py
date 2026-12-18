@@ -21,7 +21,7 @@ labels = optics_model.labels_
 
 n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
 print(f'Numri i vleresuar i grupeve: {n_clusters}')
-print(f'Cluster labels: {labels}')
+print(f'Etiketat e grupit: {labels}')
 
 plt.figure(figsize=(10, 5))
 reachability_distances = optics_model.reachability_[ optics_model.ordering_]
@@ -42,7 +42,7 @@ for k, col in zip(unique_labels, colors):
 
     class_member_mask = (labels == k)
     xy = X_reduced[class_member_mask]
-    plt.scatter(xy[:, 0], xy[:, 1], color=tuple(col), s=50, label=f'Cluster {k}')
+    plt.scatter(xy[:, 0], xy[:, 1], color=tuple(col), s=50, label=f'Grupi {k}')
 
 plt.title(f'Grupimi OPTICS mbi Iris (Grupet e vleresuara: {n_clusters})')
 plt.xlabel('PCA atributi 1')
